@@ -286,3 +286,53 @@ test('the API key', async () => {
     assert.equal(sent, 'Bearer fs_env');
     assert.ok(!JSON.stringify(client).includes('fs_env'), 'the key does not leak into logs');
 });
+
+/** Runs with the key given as the option, then in the environment. */
+async function bothWays(key: string, run: (options: { apiKey?: string }) => unknown): Promise<void> {
+    delete process.env.FILMSTILLS_API_KEY;
+    await run({ apiKey: key });
+    process.env.FILMSTILLS_API_KEY = key;
+    try {
+        await run({});
+    } finally {
+        delete process.env.FILMSTILLS_API_KEY;
+    }
+}
+
+test('space around the API key is removed', async () => {
+    for (const key of ['fs_secret\n', 'fs_secret\r\n', ' \tfs_secret ']) {
+        await bothWays(key, async (options) => {
+            let sent: unknown;
+            const client = new Filmstills({
+                ...options,
+                fetch: async (_, init) => {
+                    sent = (init?.headers as Record<string, string>).Authorization; // Headers would trim it
+                    return Response.json({ data: [] });
+                },
+            });
+            await client.folders();
+            assert.equal(sent, 'Bearer fs_secret');
+        });
+    }
+});
+
+test('an API key that cannot be sent is not shown', async () => {
+    for (const key of ['fs_se\ncret', 'fs_se\r\ncret', 'fs_se\x1bcret', 'fs_se\x7fcret', 'fs_se\u0441ret', 'fs_se\u200bcret']) {
+        await bothWays(key, (options) => {
+            assert.throws(() => new Filmstills(options), (error) => {
+                assert.ok(error instanceof sdk.FilmstillsError);
+                assert.match(error.message, /characters/);
+                assert.equal(error.cause, undefined);
+                // The message only: the stack quotes lines of this file.
+                assert.doesNotMatch(error.message, /fs_|cret/);
+                return true;
+            });
+        });
+    }
+});
+
+test('an API key of spaces is no key', async () => {
+    await bothWays(' \n', (options) => {
+        assert.throws(() => new Filmstills(options), /No API key/);
+    });
+});

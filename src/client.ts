@@ -38,6 +38,23 @@ const RETRY_CODES = new Set(['rate_limited', 'too_many_at_once', 'busy']);
 
 const sleep = (seconds: number) => new Promise<void>((resolve) => setTimeout(resolve, seconds * 1000));
 
+/** The key, fit for a header. fetch puts a header it cannot send in its error: the key must not get there. */
+function checkKey(value: string | undefined): string {
+    const key = (value ?? '').trim();
+    if (!key) {
+        throw new FilmstillsError(
+            'No API key: pass apiKey or set FILMSTILLS_API_KEY. Get a key at https://filmstills.io/account/api',
+        );
+    }
+    if (!/^[\x20-\x7e]+$/.test(key)) {
+        throw new FilmstillsError(
+            'The API key has characters that no key has, such as a line break inside it or a letter that is not '
+            + 'Latin. Check apiKey or FILMSTILLS_API_KEY.',
+        );
+    }
+    return key;
+}
+
 /** One part of a path. Never lets an id reach another endpoint. */
 function segment(value: string | number): string {
     const text = String(value);
@@ -63,13 +80,7 @@ export class Filmstills {
 
     constructor(options: FilmstillsOptions = {}) {
         const env = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env;
-        const apiKey = options.apiKey || env?.FILMSTILLS_API_KEY;
-        if (!apiKey) {
-            throw new FilmstillsError(
-                'No API key: pass apiKey or set FILMSTILLS_API_KEY. Get a key at https://filmstills.io/account/api',
-            );
-        }
-        this.#apiKey = apiKey;
+        this.#apiKey = checkKey(options.apiKey || env?.FILMSTILLS_API_KEY);
         this.#baseUrl = (options.baseUrl ?? 'https://filmstills.io/api/v1').replace(/\/+$/, '');
         this.#timeout = options.timeout ?? 30;
         this.#maxRetries = options.maxRetries ?? 2;
