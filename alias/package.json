@@ -1,0 +1,22 @@
+{
+  "name": "filmstills",
+  "version": "0.1.0",
+  "description": "Short name for @filmstills/sdk, the official JavaScript and TypeScript client for the filmstills API.",
+  "keywords": ["film", "stills", "cinematography", "reference", "movie", "shots", "image-search", "api-client"],
+  "homepage": "https://filmstills.io/api?utm_source=npm",
+  "repository": { "type": "git", "url": "git+https://github.com/filmstills/filmstills-js.git", "directory": "alias" },
+  "bugs": "https://github.com/filmstills/filmstills-js/issues",
+  "license": "MIT",
+  "author": "filmstills <dev@filmstills.io>",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": { "types": "./index.d.ts", "default": "./index.js" },
+    "./package.json": "./package.json"
+  },
+  "types": "./index.d.ts",
+  "files": ["index.js", "index.d.ts"],
+  "engines": { "node": ">=20.19" },
+  "publishConfig": { "access": "public" },
+  "dependencies": { "@filmstills/sdk": "^0.1.2" }
+}

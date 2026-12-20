@@ -1,0 +1,32 @@
+# The package `filmstills`: the short name for @filmstills/sdk, in alias/.
+name: Publish filmstills
+
+on:
+  push:
+    tags: ["filmstills-v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: alias
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: The tag is the version
+        run: test "$GITHUB_REF_NAME" = "filmstills-v$(node -p "require('./package.json').version")"
+      - name: It gives the client of @filmstills/sdk
+        run: |
+          npm install --no-save --ignore-scripts
+          node -e "import('filmstills').then(m => { if (typeof m.Filmstills !== 'function') process.exit(1) })"
+      - run: npm publish
