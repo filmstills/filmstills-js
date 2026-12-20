@@ -42,9 +42,13 @@ await client.searchByImage({ url: 'https://example.com/reference.jpg' });
 
 // By a line of dialogue, with a clip of the whole line
 const line = (await client.lines("you're gonna need a bigger boat")).data[0];
-const order = await client.orderClip(line.frame.id, { time: line.time, end: line.end ?? undefined });
-const clip = await client.waitForClip(order.id);
-await writeFile('line.mp4', await client.download(clip.url!));
+if (line.frame.placeholder) { // no clean shot at that line: nothing to download or cut
+    console.log('No shot at', line.timecode);
+} else {
+    const order = await client.orderClip(line.frame.id, { time: line.time, end: line.end ?? undefined });
+    const clip = await client.waitForClip(order.id);
+    await writeFile('line.mp4', await client.download(clip.url!));
+}
 
 // More like this shot
 await client.similar('1RNJ47E65GH2BH8VGS9ZM5H3BV');

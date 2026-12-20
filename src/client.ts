@@ -97,7 +97,10 @@ export class Filmstills {
         return this.#call('POST', '/search/image', { form });
     }
 
-    /** Finds where a line of dialogue is spoken, in English, and the shot on screen. */
+    /**
+     * Finds where a line of dialogue is spoken, in English, and the shot on screen.
+     * No clean shot at that line: its frame has `placeholder: true`, and the id of that frame opens nothing.
+     */
     lines(q: string, options: T.LinesOptions = {}): Promise<T.Lines> {
         return this.#call('GET', '/lines', { query: { ...options, q } });
     }

@@ -1,6 +1,6 @@
 // Types of the filmstills API. Generated from openapi.json by scripts/generate.mjs: do not edit.
 
-export const API_VERSION = "1.7.1";
+export const API_VERSION = "1.8.0";
 
 export interface SearchOptions {
     /** Shot size, by faces in the frame. */
@@ -147,8 +147,8 @@ export interface Shot {
     /** Without letterbox bars. */
     height: number;
     aspect: number;
-    shot: "closeup" | "medium" | "wide" | (string & {});
-    light: "low_key" | "normal" | "high_key" | (string & {});
+    shot: "closeup" | "medium" | "wide" | "unknown" | (string & {});
+    light: "low_key" | "normal" | "high_key" | "unknown" | (string & {});
     /** null — not computed yet. */
     colors: Array<"red" | "orange" | "yellow" | "green" | "teal" | "blue" | "purple" | "pink" | "brown" | "bw" | (string & {})> | null;
     /** 0–9, where 9 is nine or more. */
@@ -166,6 +166,8 @@ export interface Shot {
     /** Filled only in GET /frames/{id}. */
     clip_seconds: number | null;
     film: ShotFilm | null;
+    /** Only in GET /lines, always true there: no clean shot at that line, thumbnail_url is a card with the timecode and id opens nothing. Absent on real shots. */
+    placeholder?: boolean;
 }
 
 export interface FoundShot {

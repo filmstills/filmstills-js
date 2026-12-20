@@ -132,6 +132,27 @@ test('answers are unwrapped', async () => {
     assert.deepEqual(await client.folders(), [{ id: 12 }]);
 });
 
+test('a line without a clean shot', async () => {
+    const frame: sdk.Shot = {
+        id: 'N0SH0T00000000120000012345', placeholder: true, time: 123.45, timecode: '00:02:03', episode: null,
+        width: 480, height: 200, aspect: 2.4, shot: 'unknown', light: 'unknown', colors: null, faces: 0,
+        has_preview: false, url: 'https://filmstills.io/films/alien-1979',
+        thumbnail_url: 'https://filmstills.io/no-shot/123.5/125.0', preview_url: null,
+        shot_seconds: null, clip_seconds: null, film: null,
+    };
+    const { placeholder, ...fields } = frame;
+    const real: sdk.Shot = { ...fields, id: SHOT, shot: 'wide', light: 'normal' };
+    const line = { text: 'In space', time: 123.45, end: 125, timecode: '00:02:03', episode: null, film: null };
+    const body: sdk.Lines = { data: [{ ...line, frame }, { ...line, frame: real }], next_cursor: null };
+    const { data } = await api({ body }).client.lines('in space');
+    assert.deepEqual(data, body.data);
+    assert.deepEqual(data.filter((found) => !found.frame.placeholder).map((found) => found.frame.id), [SHOT]);
+    // @ts-expect-error unknown is only in answers, not a filter
+    await api().client.search('neon', { shot: 'unknown' });
+    // @ts-expect-error
+    await api().client.search('neon', { light: 'unknown' });
+});
+
 test('an image file is uploaded', async () => {
     const bytes = new TextEncoder().encode('JPEG!');
     for (const image of [bytes, new Blob([bytes])]) {
