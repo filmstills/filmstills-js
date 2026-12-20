@@ -8,6 +8,4 @@ A release is needed when the API changes (`openapi.json`) or the client itself d
 
 GitHub Actions runs the tests and publishes to npm. There is no token: npm trusts the workflow ([trusted publishing](https://docs.npmjs.com/trusted-publishers)).
 
-Version 0.1.0 was published by hand, because npm can only trust a package that exists. **Before the second release**, set the trust up once: npmjs.com → the package → Settings → Trusted publishing → GitHub Actions, with organization `filmstills`, repository `filmstills-js`, workflow `publish.yml`, no environment, and direct `npm publish` allowed. Do it right before pushing the tag: npm drops a new trust that has not published anything within 2 days.
-
 Right after a publish npm may show the version `0.0.0-stage` for a minute: the package is still being processed.
