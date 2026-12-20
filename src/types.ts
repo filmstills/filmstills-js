@@ -1,6 +1,6 @@
 // Types of the filmstills API. Generated from openapi.json by scripts/generate.mjs: do not edit.
 
-export const API_VERSION = "1.7.0";
+export const API_VERSION = "1.7.1";
 
 export interface SearchOptions {
     /** Shot size, by faces in the frame. */
