@@ -1,13 +1,13 @@
 // Types of the filmstills API. Generated from openapi.json by scripts/generate.mjs: do not edit.
 
-export const API_VERSION = "1.8.0";
+export const API_VERSION = "1.8.2";
 
 export interface SearchOptions {
     /** Shot size, by faces in the frame. */
     shot?: "closeup" | "medium" | "wide" | undefined;
     /** low_key — dark, high_key — bright. */
     light?: "low_key" | "normal" | "high_key" | undefined;
-    /** Color in the shot: red, orange, yellow, green, teal, blue, purple, pink or brown — or two joined by a comma ("teal,orange"), and the shot has both. bw — black and white (almost no color), alone. A rare color with a narrow query can return few shots: the color is picked among the closest matches. */
+    /** Color in the shot: red, orange, yellow, green, teal, blue, purple, pink or brown — or two joined by a comma ("teal,orange"), and the shot has both. bw — black and white (almost no color), alone. The whole catalog is searched in that color; only shots close enough to the query come back, so a rare color with a narrow query can still return few. */
     color?: string | readonly string[] | undefined;
     /** Exactly this many faces in the frame (3+ — three or more). A strict filter: set it only when the number of people matters. */
     faces?: "0" | "1" | "2" | "3+" | undefined;
@@ -30,7 +30,7 @@ export interface ImageSearchOptions {
     shot?: "closeup" | "medium" | "wide" | undefined;
     /** low_key — dark, high_key — bright. */
     light?: "low_key" | "normal" | "high_key" | undefined;
-    /** Color in the shot: red, orange, yellow, green, teal, blue, purple, pink or brown — or two joined by a comma ("teal,orange"), and the shot has both. bw — black and white (almost no color), alone. A rare color with a narrow query can return few shots: the color is picked among the closest matches. */
+    /** Color in the shot: red, orange, yellow, green, teal, blue, purple, pink or brown — or two joined by a comma ("teal,orange"), and the shot has both. bw — black and white (almost no color), alone. The whole catalog is searched in that color; only shots close enough to the query come back, so a rare color with a narrow query can still return few. */
     color?: string | readonly string[] | undefined;
     /** Exactly this many faces in the frame (3+ — three or more). A strict filter: set it only when the number of people matters. */
     faces?: "0" | "1" | "2" | "3+" | undefined;
@@ -60,7 +60,7 @@ export interface SimilarOptions {
     shot?: "closeup" | "medium" | "wide" | undefined;
     /** low_key — dark, high_key — bright. */
     light?: "low_key" | "normal" | "high_key" | undefined;
-    /** Color in the shot: red, orange, yellow, green, teal, blue, purple, pink or brown — or two joined by a comma ("teal,orange"), and the shot has both. bw — black and white (almost no color), alone. A rare color with a narrow query can return few shots: the color is picked among the closest matches. */
+    /** Color in the shot: red, orange, yellow, green, teal, blue, purple, pink or brown — or two joined by a comma ("teal,orange"), and the shot has both. bw — black and white (almost no color), alone. The whole catalog is searched in that color; only shots close enough to the query come back, so a rare color with a narrow query can still return few. */
     color?: string | readonly string[] | undefined;
     /** Exactly this many faces in the frame (3+ — three or more). A strict filter: set it only when the number of people matters. */
     faces?: "0" | "1" | "2" | "3+" | undefined;
@@ -157,7 +157,7 @@ export interface Shot {
     has_preview: boolean;
     /** Shot page on filmstills.io. */
     url: string;
-    /** 480 px WebP. Signed, works for 30 to 31 days: keep the id and ask again, not the link. */
+    /** 480 px WebP. Signed, works for 30 to 31 days in a browser and for at least 24 hours in scripts and on servers: keep the id and ask again, not the link. */
     thumbnail_url: string;
     /** Silent mp4. Signed like thumbnail_url; null without video. */
     preview_url: string | null;
@@ -194,7 +194,7 @@ export interface FoundShot {
     has_preview: boolean;
     /** Shot page on filmstills.io. */
     url: string;
-    /** 480 px WebP. Signed, works for 30 to 31 days: keep the id and ask again, not the link. */
+    /** 480 px WebP. Signed, works for 30 to 31 days in a browser and for at least 24 hours in scripts and on servers: keep the id and ask again, not the link. */
     thumbnail_url: string;
     /** Silent mp4. Signed like thumbnail_url; null without video. */
     preview_url: string | null;
@@ -227,7 +227,7 @@ export interface ShotDetails {
     has_preview: boolean;
     /** Shot page on filmstills.io. */
     url: string;
-    /** 480 px WebP. Signed, works for 30 to 31 days: keep the id and ask again, not the link. */
+    /** 480 px WebP. Signed, works for 30 to 31 days in a browser and for at least 24 hours in scripts and on servers: keep the id and ask again, not the link. */
     thumbnail_url: string;
     /** Silent mp4. Signed like thumbnail_url; null without video. */
     preview_url: string | null;
@@ -284,7 +284,7 @@ export interface ImageLink {
     height: number;
     format: "webp" | (string & {});
     url: string;
-    /** null for 480 px: that link works for 30 to 31 days. */
+    /** null for 480 px: that link works like thumbnail_url. */
     expires_at: string | null;
 }
 
