@@ -69,6 +69,7 @@ const parts = [
     options('ImageSearchOptions', body('/search/image', 'post', ['url'])),
     options('LinesOptions', query('/lines', ['q'])),
     options('SimilarOptions', query('/frames/{id}/similar')),
+    options('FrameOptions', query('/frames/{id}')),
     options('ClipOptions', body('/frames/{id}/clips', 'post')),
     options('FilmsOptions', query('/films')),
     options('FilmFramesOptions', query('/films/{slug}/frames')),

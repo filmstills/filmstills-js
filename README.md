@@ -57,6 +57,14 @@ await client.similar('1RNJ47E65GH2BH8VGS9ZM5H3BV');
 await client.film('blade-runner-2049-2017');
 await client.filmFrames('blade-runner-2049-2017');
 
+// Who is in the shot: a box for each face, the actor and the character
+const { people } = await client.frame('1RNJ47E65GH2BH8VGS9ZM5H3BV', { names: true });
+for (const face of people ?? []) console.log(face.box, face.person?.name, face.character);
+
+// Only shots with an actor (Pro ×10)
+await client.search('close-up, neon light', { actor: 'ryan-gosling' });
+await client.filmFrames('blade-runner-2049-2017', { actor: 'ryan-gosling' });
+
 // Every page, one by one (each page is one call of your plan)
 for await (const shot of paginate((cursor) => client.search('empty diner', { cursor }), { maxItems: 100 })) {
     console.log(shot.url);

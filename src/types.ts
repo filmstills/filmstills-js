@@ -1,6 +1,6 @@
 // Types of the filmstills API. Generated from openapi.json by scripts/generate.mjs: do not edit.
 
-export const API_VERSION = "1.8.2";
+export const API_VERSION = "1.9.0";
 
 export interface SearchOptions {
     /** Shot size, by faces in the frame. */
@@ -19,6 +19,8 @@ export interface SearchOptions {
     decade?: "1930" | "1940" | "1950" | "1960" | "1970" | "1980" | "1990" | "2000" | "2010" | "2020" | undefined;
     /** Film slug: search inside one film. */
     film?: string | undefined;
+    /** Only shots with this actor in them; with film — only their shots in that film. Name or slug: ryan-gosling. Pro ×10 only, otherwise 403 actor_filter_not_in_plan. Each new actor + film pair counts once in the daily limit of actor names; when it ends, shots of new pairs are left out and actor_note says how many. */
+    actor?: string | undefined;
     /** Results per page, 1–60. Default 40. */
     limit?: number | undefined;
     /** next_cursor from the previous page. */
@@ -76,6 +78,13 @@ export interface SimilarOptions {
     limit?: number | undefined;
 }
 
+export interface FrameOptions {
+    /** Set to 1 to add people: where each face is — box (fractions of the image: x, y, w, h) and named (whether we know the name). No limit besides the call itself. */
+    faces?: boolean | undefined;
+    /** Set to 1 to add people with names: person (the actor) and character for each face. A daily limit of new actors per film: past it the boxes still come, person is null with named true, and people_note says so. */
+    names?: boolean | undefined;
+}
+
 export interface ClipOptions {
     /** mp4 (best for editing), gif or webm. */
     format?: "mp4" | "gif" | "webm" | undefined;
@@ -101,6 +110,8 @@ export interface FilmsOptions {
 }
 
 export interface FilmFramesOptions {
+    /** All shots of this actor in the film, in story order, instead of the best shots; total says how many. Name or slug: ryan-gosling. Pro ×10 only, otherwise 403 actor_filter_not_in_plan. Each new actor + film pair counts once in the daily limit of actor names; when it ends, shots of new pairs are left out and actor_note says how many. */
+    actor?: string | undefined;
     /** Results per page, 1–100. Default 24. */
     limit?: number | undefined;
     /** next_cursor from the previous page. */
@@ -240,6 +251,26 @@ export interface ShotDetails {
         prev: string | null;
         next: string | null;
     };
+    /** Only with faces=1 or names=1; null — faces of this shot are not counted yet. */
+    people?: Array<Face> | null;
+    people_note?: string;
+}
+
+export interface Face {
+    face: string;
+    box: {
+        x: number;
+        y: number;
+        w: number;
+        h: number;
+    };
+    named: boolean;
+    /** Only with names=1. */
+    person?: {
+        name: string;
+        url: string;
+    } | null;
+    character?: string | null;
 }
 
 export interface SearchResults {
@@ -250,6 +281,14 @@ export interface SearchResults {
         text: string;
         lang: string | null;
     };
+    /** Only with actor: who was found. */
+    actor?: {
+        name: string;
+        slug: string;
+        url: string;
+    };
+    /** Only with actor: why some shots, or all, are missing. */
+    actor_note?: string;
 }
 
 export interface ImageSearchResults {
@@ -375,6 +414,16 @@ export interface FilmShots {
     data: Array<Shot>;
     /** Send it as cursor for the next page; null — no more. */
     next_cursor: string | null;
+    /** Only with actor: who was found. */
+    actor?: {
+        name: string;
+        slug: string;
+        url: string;
+    };
+    /** Only with actor: why some shots, or all, are missing. */
+    actor_note?: string;
+    /** Only with actor: how many shots in all. */
+    total?: number | null;
 }
 
 export interface FilmOfShots {

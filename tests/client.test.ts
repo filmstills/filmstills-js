@@ -20,17 +20,17 @@ const filters = {
 
 // operationId -> a call with every option there is.
 const calls: Record<string, (client: Filmstills) => Promise<unknown>> = {
-    search: (c) => c.search('neon rain', { ...filters, cursor: 'c' }),
+    search: (c) => c.search('neon rain', { ...filters, actor: 'sigourney-weaver', cursor: 'c' }),
     searchByImage: (c) => c.searchByImage({ url: 'https://example.com/a.jpg', ...filters }),
     lines: (c) => c.lines('you are special', { film: 'alien-1979', limit: 5, cursor: 'c' }),
     similar: (c) => c.similar(SHOT, filters),
-    frame: (c) => c.frame(SHOT),
+    frame: (c) => c.frame(SHOT, { faces: true, names: true }),
     image: (c) => c.image(SHOT, { width: 1280 }),
     orderClip: (c) => c.orderClip(SHOT, { format: 'gif', time: 1.5, end: 3 }),
     clip: (c) => c.clip('clp_1'),
     films: (c) => c.films({ letter: '#', decade: 1980, kind: 'film', sort: 'year', limit: 5, cursor: 'c' }),
     film: (c) => c.film('alien-1979'),
-    filmFrames: (c) => c.filmFrames('alien-1979', { limit: 5, cursor: 'c' }),
+    filmFrames: (c) => c.filmFrames('alien-1979', { actor: 'sigourney-weaver', limit: 5, cursor: 'c' }),
     saved: (c) => c.saved({ folder: 12, limit: 5, cursor: 'c' }),
     save: (c) => c.save(SHOT, { folders: [12] }),
     unsave: (c) => c.unsave(SHOT),

@@ -1,6 +1,6 @@
 {
   "name": "@filmstills/sdk",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Official JavaScript and TypeScript client for the filmstills API: search real film stills by description, image or line of dialogue.",
   "keywords": ["film", "stills", "cinematography", "reference", "movie", "shots", "image-search", "api-client"],
   "homepage": "https://filmstills.io/api",

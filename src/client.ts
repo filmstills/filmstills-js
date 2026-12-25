@@ -124,8 +124,8 @@ export class Filmstills {
     // Shots and clips
 
     /** One shot with its film and its neighbours. Lists already carry each shot: do not fetch them one by one. */
-    frame(frameId: string): Promise<T.ShotDetails> {
-        return this.#call('GET', `/frames/${segment(frameId)}`);
+    frame(frameId: string, options: T.FrameOptions = {}): Promise<T.ShotDetails> {
+        return this.#call('GET', `/frames/${segment(frameId)}`, { query: options });
     }
 
     /** A link to the image: 480, 960 (default), 1280 or 1920 px wide. Above 480 px it counts as a download. */
